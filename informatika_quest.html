@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INFORMATIKA QUEST: Petualangan Berpikir Komputasional</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary-blue: #2563eb;
+      --deep-blue: #1e3a8a;
+      --primary-purple: #7c3aed;
+      --deep-purple: #4c1d95;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top left, #eef2ff 0%, #e0e7ff 35%, #f3e8ff 75%, #ffffff 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Digital Grid Background Pattern */
+    .bg-tech-grid {
+      background-image: 
+        linear-gradient(to right, rgba(99, 102, 241, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.14), 0 8px 20px -10px rgba(124, 58, 237, 0.1);
+    }
+
+    /* Floating & Pulse Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(8px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(124, 58, 237, 0); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
+    .animate-float-rev { animation: floatReverse 3.8s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulseGlow 2.4s infinite; }
+    .animate-pop { animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-shake { animation: shake 0.4s ease-in-out; }
+
+    /* Interactive 3D-like Game Buttons */
+    .btn-quest {
+      background: linear-gradient(135deg, #2563eb 0%, #6d28d9 100%);
+      box-shadow: 0 6px 0 #1e1b4b, 0 12px 24px rgba(79, 70, 229, 0.35);
+      transition: all 0.15s ease;
+    }
+    .btn-quest:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 8px 0 #1e1b4b, 0 16px 28px rgba(79, 70, 229, 0.45);
+    }
+    .btn-quest:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #1e1b4b, 0 6px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 4px 0 #cbd5e1;
+      transition: all 0.15s ease;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #6366f1;
+      box-shadow: 0 6px 0 #a5b4fc;
+    }
+    .btn-secondary:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #3b82f6, #8b5cf6); border-radius: 99px; }
+  </style>
+</head>
+<body class="bg-tech-grid antialiased selection:bg-purple-600 selection:text-white">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-indigo-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <button onclick="goHomeConfirm()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-purple-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+          <i class="fa-solid fa-microchip text-lg"></i>
+        </div>
+        <div>
+          <span class="block font-extrabold text-sm sm:text-base tracking-tight bg-gradient-to-r from-blue-700 to-purple-700 bg-clip-text text-transparent">
+            INFORMATIKA QUEST
+          </span>
+          <span class="block text-[11px] font-semibold text-slate-500">SMA Kelas X • Berpikir Komputasional</span>
+        </div>
+      </button>
+
+      <!-- Live HUD (Visible during gameplay/map) -->
+      <div id="hudBar" class="hidden items-center gap-2 sm:gap-4 bg-slate-50 border border-indigo-100 px-3 py-1.5 rounded-2xl">
+        <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700">
+          <i class="fa-solid fa-user-astronaut text-indigo-600"></i>
+          <span id="hudPlayerName" class="max-w-[90px] sm:max-w-[140px] truncate">Siswa</span>
+        </div>
+        <div class="h-4 w-[1px] bg-slate-200"></div>
+        <div class="flex items-center gap-1 text-xs sm:text-sm font-extrabold text-amber-600" title="Skor Saat Ini">
+          <i class="fa-solid fa-star"></i>
+          <span id="hudScore">0</span>
+        </div>
+        <div class="h-4 w-[1px] bg-slate-200"></div>
+        <div id="hudHearts" class="flex items-center gap-0.5 text-rose-500 text-xs sm:text-sm" title="Nyawa Tersisa">
+          <!-- Hearts rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Right Controls: Sound Toggle & Teacher Mode -->
+      <div class="flex items-center gap-2">
+        <button id="btnSoundToggle" onclick="toggleSound()" class="w-10 h-10 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 flex items-center justify-center transition border border-indigo-200" title="Aktifkan/Matikan Efek Suara">
+          <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+        </button>
+        <button onclick="openTeacherPortal()" class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 font-bold text-xs sm:text-sm border border-purple-200 flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span class="hidden sm:inline">Ruang Guru</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-10">
+
+    <!-- =========================================================
+         VIEW 1: HALAMAN UTAMA (LANDING / HOME SCREEN)
+         ========================================================= -->
+    <section id="viewHome" class="animate-pop">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+        <!-- Decorative Gradient Blobs -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-purple-400/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-blue-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <!-- Left Column: Title, Form, CTA -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/10 to-purple-600/10 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-bold">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600 animate-ping"></span>
+              <span>Mata Pelajaran: Informatika — SMA Kelas X</span>
+            </div>
+
+            <div>
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                INFORMATIKA <span class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">QUEST</span>
+              </h1>
+              <p class="mt-2 text-lg sm:text-2xl font-bold text-purple-800">
+                Petualangan Berpikir Komputasional
+              </p>
+              <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                Jadilah penjelajah dunia digital! Taklukkan 4 pulau tantangan utama: <strong>Dekomposisi</strong>, <strong>Pengenalan Pola</strong>, <strong>Abstraksi</strong>, dan <strong>Algoritma</strong> melalui 20 misi interaktif yang seru.
+              </p>
+            </div>
+
+            <!-- Player Name Input Box -->
+            <div class="bg-white/90 p-5 rounded-2xl border-2 border-indigo-100 shadow-sm space-y-4">
+              <div>
+                <label for="playerNameInput" class="block text-sm font-bold text-slate-700 mb-1.5">
+                  <i class="fa-solid fa-id-badge text-blue-600 mr-1.5"></i>Masukkan Nama Lengkap / Nama Panggilanmu:
+                </label>
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <input 
+                    type="text" 
+                    id="playerNameInput" 
+                    maxlength="28"
+                    placeholder="Contoh: Budi Santoso (X IPA 1)" 
+                    class="flex-1 px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none font-semibold text-slate-800 transition"
+                    onkeypress="if(event.key === 'Enter') startAdventure()"
+                  />
+                </div>
+                <p id="nameErrorMsg" class="hidden text-xs font-bold text-rose-600 mt-1.5">
+                  <i class="fa-solid fa-circle-exclamation mr-1"></i>Silakan masukkan namamu terlebih dahulu sebelum memulai petualangan!
+                </p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                <button onclick="startAdventure()" class="btn-quest flex-1 py-4 px-6 rounded-2xl text-white font-extrabold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2.5 cursor-pointer">
+                  <i class="fa-solid fa-rocket"></i>
+                  <span>MULAI PETUALANGAN</span>
+                </button>
+                <button onclick="toggleHowToPlay()" class="btn-secondary py-3.5 px-5 rounded-2xl text-slate-700 font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                  <i class="fa-solid fa-circle-question text-purple-600"></i>
+                  <span>Cara Bermain</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Feature Highlights -->
+            <div class="grid grid-cols-3 gap-3 pt-1">
+              <div class="bg-blue-50/80 border border-blue-100 rounded-2xl p-3 text-center">
+                <div class="text-blue-600 font-extrabold text-lg sm:text-xl">4 Level</div>
+                <div class="text-[11px] sm:text-xs font-semibold text-slate-600">Pilar Komputasional</div>
+              </div>
+              <div class="bg-purple-50/80 border border-purple-100 rounded-2xl p-3 text-center">
+                <div class="text-purple-600 font-extrabold text-lg sm:text-xl">20 Misi</div>
+                <div class="text-[11px] sm:text-xs font-semibold text-slate-600">5 Tipe Soal Interaktif</div>
+              </div>
+              <div class="bg-indigo-50/80 border border-indigo-100 rounded-2xl p-3 text-center">
+                <div class="text-indigo-600 font-extrabold text-lg sm:text-xl">4 Lencana</div>
+                <div class="text-[11px] sm:text-xs font-semibold text-slate-600">Gelar & Skor Otomatis</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Custom Digital Adventure SVG Illustration (SMA Student, Robot, Laptop & Tech) -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-md animate-float">
+              <svg viewBox="0 0 460 420" class="w-full h-auto drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="bgOrb" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.28"/>
+                  </linearGradient>
+                  <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1e3a8a"/>
+                    <stop offset="100%" stop-color="#581c87"/>
+                  </linearGradient>
+                  <linearGradient id="robotGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#e0e7ff"/>
+                  </linearGradient>
+                  <linearGradient id="uniformBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#2563eb"/>
+                    <stop offset="100%" stop-color="#4f46e5"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Glowing Tech Circle Backdrop -->
+                <circle cx="230" cy="210" r="175" fill="url(#bgOrb)"/>
+                <circle cx="230" cy="210" r="145" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="8 8"/>
+
+                <!-- Floating Code & Logic Nodes -->
+                <g transform="translate(38, 65)">
+                  <rect x="0" y="0" width="96" height="36" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+                  <text x="14" y="23" font-family="monospace" font-weight="bold" font-size="13" fill="#2563eb">IF (logic)</text>
+                </g>
+                <g transform="translate(315, 55)">
+                  <rect x="0" y="0" width="108" height="36" rx="10" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+                  <text x="14" y="23" font-family="monospace" font-weight="bold" font-size="13" fill="#7c3aed">{ ALGO }</text>
+                </g>
+
+                <!-- Friendly AI Companion Robot (Right) -->
+                <g transform="translate(295, 130)">
+                  <!-- Antenna -->
+                  <line x1="55" y1="0" x2="55" y2="22" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="55" cy="0" r="7" fill="#f59e0b"/>
+                  <!-- Robot Head -->
+                  <rect x="15" y="20" width="80" height="62" rx="18" fill="url(#robotGrad)" stroke="#4f46e5" stroke-width="3"/>
+                  <!-- Visor Screen -->
+                  <rect x="25" y="32" width="60" height="36" rx="10" fill="#1e1b4b"/>
+                  <!-- Happy Digital Eyes -->
+                  <circle cx="42" cy="50" r="6" fill="#38bdf8"/>
+                  <circle cx="68" cy="50" r="6" fill="#38bdf8"/>
+                  <path d="M 48 56 Q 55 63 62 56" stroke="#a855f7" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <!-- Robot Body -->
+                  <rect x="25" y="88" width="60" height="54" rx="14" fill="url(#robotGrad)" stroke="#4f46e5" stroke-width="3"/>
+                  <circle cx="55" cy="115" r="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+                  <path d="M 50 115 L 54 119 L 61 111" stroke="#2563eb" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                  <!-- Waving Arm -->
+                  <path d="M 15 98 Q -12 80 -4 58" stroke="#6366f1" stroke-width="7" fill="none" stroke-linecap="round"/>
+                </g>
+
+                <!-- Indonesian SMA Student Character (Left/Center) -->
+                <g transform="translate(75, 118)">
+                  <!-- Hair Back -->
+                  <path d="M 48 45 C 48 10, 122 10, 122 45 L 125 88 L 45 88 Z" fill="#1e293b"/>
+                  <!-- Face -->
+                  <rect x="55" y="34" width="60" height="64" rx="26" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/>
+                  <!-- Hair Bangs -->
+                  <path d="M 52 46 Q 75 20 118 44 Q 95 32 52 46 Z" fill="#0f172a"/>
+                  <!-- Smart Glasses -->
+                  <rect x="61" y="54" width="20" height="14" rx="4" fill="#ffffff" fill-opacity="0.5" stroke="#1e3a8a" stroke-width="2.5"/>
+                  <rect x="89" y="54" width="20" height="14" rx="4" fill="#ffffff" fill-opacity="0.5" stroke="#1e3a8a" stroke-width="2.5"/>
+                  <line x1="81" y1="60" x2="89" y2="60" stroke="#1e3a8a" stroke-width="2.5"/>
+                  <!-- Eyes & Smile -->
+                  <circle cx="71" cy="61" r="2.8" fill="#0f172a"/>
+                  <circle cx="99" cy="61" r="2.8" fill="#0f172a"/>
+                  <path d="M 78 78 Q 85 85 92 78" stroke="#b45309" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                  <!-- SMA White Shirt & Tie/Badge -->
+                  <path d="M 35 106 C 35 96, 135 96, 135 106 L 146 185 L 24 185 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+                  <!-- Blue Vest / Tie Accent -->
+                  <polygon points="85,102 76,148 85,158 94,148" fill="url(#uniformBlue)"/>
+                  <!-- OSIS/SMA Pocket Badge -->
+                  <rect x="103" y="124" width="18" height="22" rx="3" fill="#2563eb"/>
+                  <text x="105" y="138" font-family="sans-serif" font-weight="bold" font-size="7" fill="#ffffff">SMA</text>
+                </g>
+
+                <!-- Futuristic Laptop in Front -->
+                <g transform="translate(88, 268)">
+                  <!-- Laptop Screen -->
+                  <rect x="28" y="0" width="224" height="112" rx="12" fill="url(#screenGrad)" stroke="#93c5fd" stroke-width="3"/>
+                  <!-- Code Lines on Laptop -->
+                  <rect x="46" y="20" width="70" height="8" rx="4" fill="#38bdf8"/>
+                  <rect x="46" y="36" width="130" height="8" rx="4" fill="#a855f7"/>
+                  <rect x="62" y="52" width="110" height="8" rx="4" fill="#34d399"/>
+                  <rect x="62" y="68" width="85" height="8" rx="4" fill="#fbbf24"/>
+                  <circle cx="215" cy="56" r="22" fill="#ffffff" fill-opacity="0.12"/>
+                  <path d="M 208 56 L 213 61 L 224 50" stroke="#34d399" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                  <!-- Laptop Base -->
+                  <path d="M 6 112 L 274 112 L 260 126 L 20 126 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible How to Play Box -->
+      <div id="howToPlayPanel" class="hidden mt-6 glass-card rounded-3xl p-6 sm:p-8 border-2 border-indigo-200 animate-pop">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-compass text-purple-600"></i> Petunjuk Cara Bermain
+          </h2>
+          <button onclick="toggleHowToPlay()" class="text-slate-400 hover:text-slate-700 text-xl">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+          <div class="bg-blue-50/70 p-4 rounded-2xl border border-blue-100">
+            <div class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center mb-2">1</div>
+            <h3 class="font-bold text-slate-800 mb-1">Jelajahi 4 Level</h3>
+            <p class="text-slate-600">Selesaikan Level 1 (Dekomposisi) hingga Level 4 (Algoritma) secara berurutan di Peta Petualangan.</p>
+          </div>
+          <div class="bg-purple-50/70 p-4 rounded-2xl border border-purple-100">
+            <div class="w-8 h-8 rounded-lg bg-purple-600 text-white font-bold flex items-center justify-center mb-2">2</div>
+            <h3 class="font-bold text-slate-800 mb-1">5 Variasi Tantangan</h3>
+            <p class="text-slate-600">Setiap level berisi 5 soal: Pilihan Ganda, Benar/Salah, Mencocokkan Pasangan, Urutan Langkah, dan Teka-teki Logika.</p>
+          </div>
+          <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-100">
+            <div class="w-8 h-8 rounded-lg bg-amber-500 text-white font-bold flex items-center justify-center mb-2">3</div>
+            <h3 class="font-bold text-slate-800 mb-1">Waktu & Bonus Skor</h3>
+            <p class="text-slate-600">Setiap soal memiliki batas waktu 60 detik. Jawaban benar bernilai <strong>+50 poin</strong> ditambah bonus kecepatan!</p>
+          </div>
+          <div class="bg-rose-50/70 p-4 rounded-2xl border border-rose-100">
+            <div class="w-8 h-8 rounded-lg bg-rose-500 text-white font-bold flex items-center justify-center mb-2">4</div>
+            <h3 class="font-bold text-slate-800 mb-1">Jaga Nyawa & Lencana</h3>
+            <p class="text-slate-600">Kamu memiliki 5 nyawa (<i class="fa-solid fa-heart text-rose-500"></i>). Kumpulkan 4 Lencana Pilar Komputasional untuk gelar tertinggi!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: PETA PETUALANGAN (ADVENTURE MAP)
+         ========================================================= -->
+    <section id="viewMap" class="hidden animate-pop space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200/80 pb-5">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Peta Dunia Digital</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Pilih Pulau Tantangan</h2>
+            <p class="text-sm text-slate-600 mt-1">Selesaikan setiap level untuk membuka gerbang berikutnya dan meraih lencana keahlian.</p>
+          </div>
+
+          <!-- Earned Badges Showcase -->
+          <div class="bg-indigo-50/80 border border-indigo-100 rounded-2xl px-4 py-3">
+            <div class="text-[11px] font-bold uppercase text-indigo-700 mb-1.5">Koleksi Lencana Kamu:</div>
+            <div id="mapBadgesContainer" class="flex items-center gap-2">
+              <!-- Badges injected via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Level Nodes Grid with Path Line -->
+        <div class="relative mt-8">
+          <!-- Connector Line (Desktop) -->
+          <div class="hidden lg:block absolute top-1/2 left-10 right-10 h-2 bg-gradient-to-r from-blue-300 via-purple-300 to-indigo-300 rounded-full -translate-y-1/2 z-0"></div>
+
+          <div id="levelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+            <!-- Level Cards Rendered Dynamically -->
+          </div>
+        </div>
+
+        <!-- Bottom Action if all levels completed -->
+        <div id="mapCompleteBanner" class="hidden mt-8 p-5 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-700 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-trophy text-amber-300"></i>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-lg">Semua Pulau Telah Ditaklukkan!</h3>
+              <p class="text-xs sm:text-sm text-blue-100">Lihat rapor akhir, persentase keberhasilan, dan gelar penghargaanmu sekarang.</p>
+            </div>
+          </div>
+          <button onclick="showFinalResults()" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm shadow-md transition whitespace-nowrap">
+            LIHAT HASIL AKHIR <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: ARENA PERMAINAN (GAMEPLAY & INTERACTIVE QUESTIONS)
+         ========================================================= -->
+    <section id="viewGame" class="hidden animate-pop">
+      <div class="glass-card rounded-3xl p-5 sm:p-8 max-w-4xl mx-auto">
+        <!-- Top Level & Progress Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
+          <div class="flex items-center gap-3">
+            <button onclick="returnToMap()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition" title="Kembali ke Peta">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <div>
+              <span id="gameLevelTag" class="text-xs font-extrabold uppercase tracking-wider text-purple-600">LEVEL 1 • DEKOMPOSISI</span>
+              <h3 id="gameQuestionCounter" class="font-extrabold text-slate-900 text-base sm:text-lg">Tantangan 1 dari 5</h3>
+            </div>
+          </div>
+
+          <!-- Question Type Pill & Countdown Timer -->
+          <div class="flex items-center gap-3">
+            <span id="gameTypeBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">
+              Pilihan Ganda
+            </span>
+            <div id="timerBox" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 text-white font-mono-code font-bold text-sm">
+              <i class="fa-regular fa-clock text-amber-400"></i>
+              <span id="timerText">60s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mt-4">
+          <div id="levelProgressBar" class="h-full bg-gradient-to-r from-blue-600 to-purple-600 transition-all duration-500" style="width: 20%;"></div>
+        </div>
+
+        <!-- Question Prompt Area -->
+        <div class="mt-6">
+          <div id="questionScenario" class="hidden mb-3 p-4 rounded-2xl bg-indigo-50/90 border border-indigo-200 text-sm text-indigo-950 font-medium leading-relaxed">
+            <!-- Optional scenario context -->
+          </div>
+          <h2 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+            Memuat pertanyaan...
+          </h2>
+        </div>
+
+        <!-- Dynamic Interactive Answer Area -->
+        <div id="interactiveArea" class="mt-6">
+          <!-- Rendered based on question type: mcq, tf, match, order, logic -->
+        </div>
+
+        <!-- Submit Button (for Match, Order, Logic types) -->
+        <div id="submitActionRow" class="hidden mt-6 flex justify-end">
+          <button id="btnSubmitAnswer" onclick="submitComplexAnswer()" class="btn-quest px-7 py-3.5 rounded-2xl text-white font-extrabold text-sm sm:text-base flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>KIRIM JAWABAN</span>
+          </button>
+        </div>
+
+        <!-- Instant Feedback & Pembahasan Box -->
+        <div id="feedbackBox" class="hidden mt-6 rounded-2xl p-5 border-2 animate-pop">
+          <div class="flex items-start gap-3.5">
+            <div id="feedbackIcon" class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shrink-0">
+              <!-- Icon -->
+            </div>
+            <div class="flex-1">
+              <h4 id="feedbackTitle" class="font-extrabold text-lg">Jawaban Benar!</h4>
+              <p id="feedbackPoints" class="text-xs font-bold uppercase tracking-wide mt-0.5">+50 Poin</p>
+              <div class="mt-2.5 p-3.5 rounded-xl bg-white/80 border border-slate-200/80 text-sm text-slate-700 leading-relaxed">
+                <strong class="text-slate-900 block mb-1"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>Pembahasan:</strong>
+                <span id="feedbackExplanation">Penjelasan jawaban...</span>
+              </div>
+              <div class="mt-4 flex justify-end">
+                <button id="btnNextQuestion" onclick="nextQuestion()" class="btn-quest px-6 py-3 rounded-xl text-white font-bold text-sm flex items-center gap-2">
+                  <span>Lanjut</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: HALAMAN HASIL AKHIR (FINAL RESULTS)
+         ========================================================= -->
+    <section id="viewResult" class="hidden animate-pop">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 max-w-4xl mx-auto text-center relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs uppercase tracking-wider mb-3">
+          <i class="fa-solid fa-award"></i> Laporan Hasil Petualangan
+        </div>
+
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">
+          Selamat, <span id="resPlayerName" class="text-blue-600">Siswa</span>!
+        </h2>
+
+        <!-- Rank / Gelar Penghargaan Banner -->
+        <div class="mt-5 inline-block px-6 py-3 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700 text-white shadow-lg">
+          <div class="text-[11px] uppercase tracking-widest text-blue-100 font-bold">Gelar Penghargaan</div>
+          <div id="resRankTitle" class="text-xl sm:text-2xl font-extrabold mt-0.5 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-crown text-amber-300"></i>
+            <span>Grandmaster Komputasional</span>
+          </div>
+        </div>
+
+        <!-- Score & Stats Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8">
+          <div class="bg-blue-50/90 border border-blue-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-blue-700 uppercase">Total Skor</div>
+            <div id="resTotalScore" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-1">0</div>
+          </div>
+          <div class="bg-emerald-50/90 border border-emerald-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-emerald-700 uppercase">Jawaban Benar</div>
+            <div id="resCorrectCount" class="text-2xl sm:text-3xl font-extrabold text-emerald-800 mt-1">0</div>
+          </div>
+          <div class="bg-rose-50/90 border border-rose-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-rose-700 uppercase">Jawaban Salah</div>
+            <div id="resWrongCount" class="text-2xl sm:text-3xl font-extrabold text-rose-800 mt-1">0</div>
+          </div>
+          <div class="bg-purple-50/90 border border-purple-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-purple-700 uppercase">Keberhasilan</div>
+            <div id="resPercentage" class="text-2xl sm:text-3xl font-extrabold text-purple-900 mt-1">0%</div>
+          </div>
+        </div>
+
+        <!-- Badges Earned Display -->
+        <div class="mt-7 bg-white/80 border border-slate-200 rounded-2xl p-5">
+          <h3 class="text-sm font-extrabold text-slate-700 uppercase tracking-wide mb-3">Lencana yang Berhasil Diraih</h3>
+          <div id="resBadgesList" class="flex flex-wrap justify-center gap-3">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Motivational Message -->
+        <div class="mt-6 p-5 rounded-2xl bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-100 text-slate-700 text-sm sm:text-base font-medium leading-relaxed">
+          <i class="fa-solid fa-quote-left text-purple-400 mr-2"></i>
+          <span id="resMotivation">Pesan motivasi akan tampil di sini.</span>
+        </div>
+
+        <!-- Action Buttons: MAIN LAGI & ULANGI PERMAINAN -->
+        <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+          <button onclick="playAgainSamePlayer()" class="btn-quest px-7 py-4 rounded-2xl text-white font-extrabold text-base flex items-center justify-center gap-2">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>MAIN LAGI</span>
+          </button>
+          <button onclick="resetFullGame()" class="btn-secondary px-7 py-4 rounded-2xl text-slate-800 font-extrabold text-base flex items-center justify-center gap-2">
+            <i class="fa-solid fa-house"></i>
+            <span>ULANGI PERMAINAN</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 5: HALAMAN KHUSUS GURU (TEACHER DASHBOARD)
+         ========================================================= -->
+    <section id="viewTeacher" class="hidden animate-pop">
+      <div class="glass-card rounded-3xl p-6 sm:p-8">
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold uppercase">Portal Pendidik Informatika</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Ruang Guru & Evaluasi</h2>
+            <p class="text-sm text-slate-600">Panduan pembelajaran, ringkasan materi, kunci jawaban, rubrik penilaian, dan rekap skor siswa.</p>
+          </div>
+          <button onclick="closeTeacherPortal()" class="btn-secondary px-5 py-2.5 rounded-xl font-bold text-sm text-slate-700 flex items-center gap-2 self-start">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Game
+          </button>
+        </div>
+
+        <!-- Teacher Tabs -->
+        <div class="flex flex-wrap gap-2 mt-6 border-b border-slate-200 pb-3">
+          <button onclick="switchTeacherTab('guide')" id="tabBtn-guide" class="teacher-tab px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-blue-600 text-white transition">
+            <i class="fa-solid fa-book-open mr-1.5"></i>Petunjuk & Materi
+          </button>
+          <button onclick="switchTeacherTab('keys')" id="tabBtn-keys" class="teacher-tab px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            <i class="fa-solid fa-key mr-1.5"></i>Kunci Jawaban (20 Soal)
+          </button>
+          <button onclick="switchTeacherTab('rubric')" id="tabBtn-rubric" class="teacher-tab px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            <i class="fa-solid fa-table-list mr-1.5"></i>Rubrik Penilaian
+          </button>
+          <button onclick="switchTeacherTab('recap')" id="tabBtn-recap" class="teacher-tab px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            <i class="fa-solid fa-chart-column mr-1.5"></i>Rekap Hasil Siswa
+          </button>
+        </div>
+
+        <!-- TAB 1: PETUNJUK PENGGUNAAN & MATERI -->
+        <div id="teacherTab-guide" class="teacher-panel mt-6 space-y-6">
+          <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-5">
+            <h3 class="font-extrabold text-lg text-blue-950 mb-2"><i class="fa-solid fa-chalkboard text-blue-600 mr-2"></i>Petunjuk Penggunaan Game di Kelas</h3>
+            <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700">
+              <li><strong>Alokasi Waktu:</strong> Ideal digunakan selama 20–30 menit pada kegiatan inti atau asesmen formatif mata pelajaran Informatika Kelas X (Elemen: Berpikir Komputasional).</li>
+              <li><strong>Perangkat:</strong> Dapat dijalankan langsung di browser Google Chrome/Edge pada komputer laboratorium, laptop, tablet, maupun smartphone siswa tanpa koneksi internet setelah file diunduh.</li>
+              <li><strong>Alur Aktivitas:</strong> Siswa menginput nama & kelas, menyelesaikan 4 level secara berurutan, membaca umpan balik pembahasan tiap soal, dan menunjukkan layar Hasil Akhir kepada guru.</li>
+              <li><strong>Pencatatan Otomatis:</strong> Setiap sesi permainan yang selesai akan otomatis tersimpan pada tab <em>Rekap Hasil Siswa</em> di perangkat yang digunakan.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-extrabold text-lg text-slate-900 mb-3"><i class="fa-solid fa-brain text-purple-600 mr-2"></i>Ringkasan Materi: 4 Pilar Berpikir Komputasional</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                <span class="text-xs font-extrabold text-blue-600 uppercase">Pilar 1</span>
+                <h4 class="font-extrabold text-base text-slate-900">Dekomposisi (Decomposition)</h4>
+                <p class="text-slate-600 mt-1">Kemampuan memecah masalah atau sistem yang kompleks menjadi bagian-bagian sub-masalah yang lebih kecil, sederhana, dan mudah dikelola serta diselesaikan satu per satu.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                <span class="text-xs font-extrabold text-purple-600 uppercase">Pilar 2</span>
+                <h4 class="font-extrabold text-base text-slate-900">Pengenalan Pola (Pattern Recognition)</h4>
+                <p class="text-slate-600 mt-1">Kemampuan mengamati, menemukan kesamaan, keteraturan, tren, atau siklus berulang di antara bagian-bagian masalah untuk memprediksi solusi secara efisien.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                <span class="text-xs font-extrabold text-indigo-600 uppercase">Pilar 3</span>
+                <h4 class="font-extrabold text-base text-slate-900">Abstraksi (Abstraction)</h4>
+                <p class="text-slate-600 mt-1">Proses menyaring dan berfokus hanya pada informasi inti yang relevan dengan penyelesaian masalah, sekaligus mengabaikan detail yang tidak penting.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                <span class="text-xs font-extrabold text-emerald-600 uppercase">Pilar 4</span>
+                <h4 class="font-extrabold text-base text-slate-900">Algoritma (Algorithmic Thinking)</h4>
+                <p class="text-slate-600 mt-1">Kemampuan menyusun serangkaian instruksi atau langkah-langkah logis yang terurut, jelas, dan terbatas untuk menyelesaikan masalah secara sistematis.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: KUNCI JAWABAN & PEMBAHASAN -->
+        <div id="teacherTab-keys" class="teacher-panel hidden mt-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-lg text-slate-900">Daftar Kunci Jawaban & Pembahasan Lengkap</h3>
+            <span class="text-xs font-bold text-slate-500">Total: 20 Soal (4 Level × 5 Soal)</span>
+          </div>
+          <div id="teacherAnswerKeysList" class="space-y-4 max-h-[540px] overflow-y-auto pr-2">
+            <!-- Populated dynamically from GAME_DATA -->
+          </div>
+        </div>
+
+        <!-- TAB 3: RUBRIK PENILAIAN -->
+        <div id="teacherTab-rubric" class="teacher-panel hidden mt-6">
+          <h3 class="font-extrabold text-lg text-slate-900 mb-3">Rubrik Penilaian Ketercapaian Tujuan Pembelajaran (KKTP)</h3>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-gradient-to-r from-blue-600 to-purple-700 text-white">
+                  <th class="p-3.5 font-bold">Rentang Persentase</th>
+                  <th class="p-3.5 font-bold">Predikat / Gelar</th>
+                  <th class="p-3.5 font-bold">Deskripsi Capaian Kompetensi</th>
+                  <th class="p-3.5 font-bold">Tindak Lanjut</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td class="p-3.5 font-extrabold text-blue-700">85% – 100%</td>
+                  <td class="p-3.5 font-bold">Grandmaster Komputasional (Sangat Baik)</td>
+                  <td class="p-3.5 text-slate-600">Siswa mampu menerapkan seluruh pilar berpikir komputasional (dekomposisi, pola, abstraksi, algoritma) dengan sangat tepat dan efisien.</td>
+                  <td class="p-3.5 text-slate-600">Pengayaan: Membuat studi kasus algoritma pemrograman dasar.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold text-purple-700">70% – 84%</td>
+                  <td class="p-3.5 font-bold">Arsitek Digital (Baik)</td>
+                  <td class="p-3.5 text-slate-600">Siswa memahami konsep utama berpikir komputasional dan mampu menyelesaikan sebagian besar tantangan logika dengan baik.</td>
+                  <td class="p-3.5 text-slate-600">Diskusi reflektif pada soal yang masih keliru.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold text-amber-600">50% – 69%</td>
+                  <td class="p-3.5 font-bold">Penjelajah Logika (Cukup)</td>
+                  <td class="p-3.5 text-slate-600">Siswa mulai mengenal penerapan dasar dekomposisi dan algoritma namun masih memerlukan ketelitian pada abstraksi dan pola.</td>
+                  <td class="p-3.5 text-slate-600">Bimbingan kelompok kecil dan latihan ulang level terkait.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold text-rose-600">&lt; 50%</td>
+                  <td class="p-3.5 font-bold">Kadet Informatika (Perlu Bimbingan)</td>
+                  <td class="p-3.5 text-slate-600">Siswa belum konsisten dalam menyusun langkah logis dan memilah informasi penting pada permasalahan komputasional.</td>
+                  <td class="p-3.5 text-slate-600">Remedial pendampingan konsep dasar berpikir komputasional.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 4: REKAP HASIL PERMAINAN SISWA -->
+        <div id="teacherTab-recap" class="teacher-panel hidden mt-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-lg text-slate-900">Rekap Skor & Riwayat Permainan</h3>
+              <p class="text-xs text-slate-500">Data tersimpan otomatis di penyimpanan lokal browser ini.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="exportRecapCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-file-csv"></i> Unduh CSV
+              </button>
+              <button onclick="confirmClearRecap()" class="px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-trash"></i> Hapus Rekap
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="p-3 font-bold">No</th>
+                  <th class="p-3 font-bold">Nama Siswa</th>
+                  <th class="p-3 font-bold">Skor</th>
+                  <th class="p-3 font-bold">Benar / Salah</th>
+                  <th class="p-3 font-bold">Persentase</th>
+                  <th class="p-3 font-bold">Gelar</th>
+                  <th class="p-3 font-bold">Waktu Selesai</th>
+                </tr>
+              </thead>
+              <tbody id="recapTableBody" class="divide-y divide-slate-200 bg-white">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL OVERLAYS (LEVEL BADGE REWARD & GAME OVER / CONFIRM)
+       ========================================================= -->
+  <div id="customModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="modalCard" class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-indigo-100 animate-pop">
+      <div id="modalIconWrap" class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-blue-600 to-purple-600 text-white flex items-center justify-center text-4xl shadow-lg mb-4">
+        <i class="fa-solid fa-medal"></i>
+      </div>
+      <span id="modalSubtitle" class="text-xs font-extrabold uppercase tracking-widest text-purple-600">Lencana Terbuka!</span>
+      <h3 id="modalTitle" class="text-2xl font-extrabold text-slate-900 mt-1">Lencana Dekomposisi</h3>
+      <p id="modalBody" class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+        Kamu berhasil menyelesaikan seluruh tantangan pada level ini!
+      </p>
+      <div id="modalActions" class="mt-6 flex flex-col sm:flex-row justify-center gap-3">
+        <!-- Buttons injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: AUDIO ENGINE, GAME DATA, STATE & INTERACTIVITY
+       ========================================================= -->
+  <script>
+    /* ==========================================================================
+       1. WEB AUDIO API SOUND SYNTHESIZER (NO EXTERNAL SOUND FILES REQUIRED)
+       ========================================================================== */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function init() {
+        if (!ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) ctx = new AudioContext();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume();
+        }
+      }
+
+      function playTone(freq, type = 'sine', duration = 0.15, delay = 0, gainVal = 0.15) {
+        if (!enabled) return;
+        try {
+          init();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+
+          gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + duration);
+        } catch (e) {
+          // Ignore audio errors if browser blocks autoplay
+        }
+      }
+
+      return {
+        isEnabled: () => enabled,
+        toggle: () => {
+          enabled = !enabled;
+          if (enabled) playTone(523.25, 'sine', 0.12);
+          return enabled;
+        },
+        click: () => playTone(480, 'triangle', 0.08, 0, 0.1),
+        correct: () => {
+          playTone(523.25, 'sine', 0.14, 0, 0.16);    // C5
+          playTone(659.25, 'sine', 0.14, 0.09, 0.16); // E5
+          playTone(783.99, 'sine', 0.24, 0.18, 0.18); // G5
+        },
+        wrong: () => {
+          playTone(220, 'sawtooth', 0.18, 0, 0.12);
+          playTone(175, 'sawtooth', 0.25, 0.14, 0.12);
+        },
+        badge: () => {
+          playTone(523.25, 'triangle', 0.15, 0, 0.16);
+          playTone(659.25, 'triangle', 0.15, 0.12, 0.16);
+          playTone(783.99, 'triangle', 0.15, 0.24, 0.16);
+          playTone(1046.5, 'triangle', 0.35, 0.36, 0.2);
+        },
+        victory: () => {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          notes.forEach((n, idx) => playTone(n, 'sine', 0.18, idx * 0.13, 0.17));
+        }
+      };
+    })();
+
+    function toggleSound() {
+      const state = SoundFX.toggle();
+      const icon = document.getElementById('soundIcon');
+      icon.className = state ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-rose-500';
+    }
+
+    /* ==========================================================================
+       2. CURRICULUM QUESTION BANK: 4 LEVELS x 5 QUESTIONS = 20 QUESTIONS
+       ========================================================================== */
+    const GAME_DATA = [
+      {
+        id: 1,
+        code: 'LEVEL 1',
+        title: 'DEKOMPOSISI',
+        subtitle: 'Memecah Masalah Besar',
+        badgeName: 'Lencana Arsitek Dekomposisi',
+        badgeIcon: 'fa-cubes',
+        color: 'blue',
+        description: 'Pecah permasalahan digital yang kompleks menjadi sub-bagian kecil agar mudah dikelola.',
+        questions: [
+          {
+            id: 'L1Q1',
+            type: 'mcq',
+            typeLabel: 'Pilihan Ganda',
+            scenario: 'OSIS SMA Nusantara berencana membuat aplikasi web pendaftaran lomba Pentas Seni (Pensi) sekolah.',
+            question: 'Manakah penerapan konsep DEKOMPOSISI yang paling tepat untuk memulai proyek aplikasi tersebut?',
+            options: [
+              'Langsung menulis seluruh baris kode dalam satu file tanpa perencanaan.',
+              'Membagi sistem menjadi modul kecil: formulir pendaftaran, validasi data siswa, database peserta, dan halaman pengumuman.',
+              'Memilih warna tema aplikasi agar terlihat menarik bagi siswa.',
+              'Menghapus seluruh syarat lomba agar pendaftaran lebih cepat.'
+            ],
+            answer: 1,
+            explanation: 'Dekomposisi berarti memecah masalah besar (aplikasi pendaftaran) menjadi sub-sistem yang lebih kecil dan spesifik (modul formulir, validasi, database, dan tampilan) sehingga mudah dikerjakan.'
+          },
+          {
+            id: 'L1Q2',
+            type: 'tf',
+            typeLabel: 'Benar atau Salah',
+            scenario: 'Seorang teknisi komputer mendapati PC di laboratorium tidak mau menyala. Ia lalu memeriksa secara terpisah mulai dari kabel daya, power supply, RAM, hingga tombol power.',
+            question: 'Tindakan teknisi membagi pemeriksaan perangkat keras menjadi bagian-bagian komponen terpisah merupakan contoh penerapan Dekomposisi.',
+            answer: true,
+            explanation: 'BENAR! Memecah masalah "komputer mati" menjadi pemeriksaan sub-komponen (kabel daya, PSU, RAM, motherboard) adalah contoh nyata dekomposisi dalam pemecahan masalah teknis.'
+          },
+          {
+            id: 'L1Q3',
+            type: 'match',
+            typeLabel: 'Mencocokkan Pasangan',
+            scenario: 'Dalam pengembangan game edukasi 2D sederhana, tim membagi tugas besar menjadi sub-bagian.',
+            question: 'Cocokkan setiap sub-bagian masalah di sebelah kiri dengan fokus penyelesaiannya di sebelah kanan!',
+            pairs: [
+              { left: 'Modul Antarmuka (UI)', right: 'Desain tombol, skor, dan layar menu' },
+              { left: 'Modul Logika Game', right: 'Aturan menang, kalah, dan perhitungan poin' },
+              { left: 'Modul Aset Audio', right: 'Efek suara klik dan musik latar' },
+              { left: 'Modul Penyimpanan', right: 'Menyimpan riwayat skor tertinggi pemain' }
+            ],
+            explanation: 'Dengan membagi game menjadi modul UI, Logika, Audio, dan Penyimpanan, setiap anggota tim dapat fokus menyelesaikan bagian kecil secara paralel dan terstruktur.'
+          },
+          {
+            id: 'L1Q4',
+            type: 'order',
+            typeLabel: 'Menyusun Urutan',
+            scenario: 'Kamu diminta melakukan dekomposisi pembuatan laporan praktikum Informatika berbasis data survei kelas.',
+            question: 'Susunlah tahapan pemecahan tugas besar berikut dari tahap awal hingga akhir secara runtut!',
+            steps: [
+              'Merumuskan tujuan dan pertanyaan survei kelas',
+              'Mengumpulkan data jawaban dari seluruh siswa',
+              'Mengolah dan mengelompokkan data ke dalam tabel/grafik',
+              'Menulis kesimpulan laporan berdasarkan hasil analisis grafik'
+            ],
+            explanation: 'Dekomposisi alur kerja dimulai dari perumusan instrumen survei, pengumpulan data mentah, pengolahan menjadi visual grafik, lalu penarikan kesimpulan.'
+          },
+          {
+            id: 'L1Q5',
+            type: 'logic',
+            typeLabel: 'Teka-Teki Logika',
+            scenario: 'Sebuah tim terdiri dari 3 siswa (Andi, Bella, Candra) membagi proyek web menjadi 3 modul terpisah: Frontend, Backend, dan Database. Diketahui:\n• Andi tidak mengerjakan Database.\n• Bella bertugas merancang tampilan antarmuka pengguna (Frontend).',
+            question: 'Berdasarkan pemecahan tugas tersebut, modul apa yang dikerjakan oleh Andi?',
+            choices: ['Frontend', 'Backend', 'Database', 'Jaringan'],
+            answer: 'Backend',
+            explanation: 'Karena Bella sudah mengambil Frontend, tersisa Backend dan Database. Andi tidak mengerjakan Database, sehingga Andi pasti mengerjakan Backend (dan Candra mengerjakan Database).'
+          }
+        ]
+      },
+      {
+        id: 2,
+        code: 'LEVEL 2',
+        title: 'PENGENALAN POLA',
+        subtitle: 'Mencari Keteraturan & Tren',
+        badgeName: 'Lencana Detektif Pola',
+        badgeIcon: 'fa-chart-line',
+        color: 'purple',
+        description: 'Temukan kesamaan, siklus berulang, dan keteraturan data untuk memprediksi solusi.',
+        questions: [
+          {
+            id: 'L2Q1',
+            type: 'mcq',
+            typeLabel: 'Pilihan Ganda',
+            scenario: 'Sistem keamanan jaringan sekolah mencatat jumlah paket data mencurigakan setiap jam: Pukul 08.00 = 12 paket, Pukul 09.00 = 24 paket, Pukul 10.00 = 48 paket, Pukul 11.00 = 96 paket.',
+            question: 'Jika pola serangan siber tersebut terus berulang, berapa jumlah paket mencurigakan pada pukul 12.00?',
+            options: [
+              '108 paket',
+              '144 paket',
+              '192 paket',
+              '210 paket'
+            ],
+            answer: 2,
+            explanation: 'Pola bilangan tersebut selalu dikalikan 2 setiap jamnya (12 × 2 = 24, 24 × 2 = 48, 48 × 2 = 96). Maka pada pukul 12.00 jumlahnya adalah 96 × 2 = 192 paket.'
+          },
+          {
+            id: 'L2Q2',
+            type: 'tf',
+            typeLabel: 'Benar atau Salah',
+            scenario: 'Fitur filter "Spam" pada layanan email otomatis memindahkan pesan yang berisi tautan mencurigakan dan kata-kata hadiah undian palsu.',
+            question: 'Cara kerja filter spam email tersebut memanfaatkan konsep Pengenalan Pola (Pattern Recognition) dari ciri-ciri email berbahaya sebelumnya.',
+            answer: true,
+            explanation: 'BENAR! Algoritma filter spam mengenali pola berulang (kata kunci tertentu, alamat pengirim aneh, struktur tautan) dari jutaan email spam yang pernah dilaporkan.'
+          },
+          {
+            id: 'L2Q3',
+            type: 'match',
+            typeLabel: 'Mencocokkan Pasangan',
+            scenario: 'Perhatikan deret kode digital dan pola keteraturan berikut ini.',
+            question: 'Cocokkan setiap barisan pola di kiri dengan aturan keteraturannya di kanan!',
+            pairs: [
+              { left: '2, 4, 8, 16, 32', right: 'Pola kelipatan dua (2ⁿ) pada kapasitas memori' },
+              { left: '0, 1, 0, 1, 0, 1', right: 'Pola biner bergantian (nyala-mati)' },
+              { left: 'A1, B2, C3, D4', right: 'Pola kombinasi huruf urut & angka naik +1' },
+              { left: '100, 90, 80, 70', right: 'Pola pengurangan konstan sebesar 10' }
+            ],
+            explanation: 'Mengenali aturan di balik deret angka maupun karakter membantu komputer melakukan kompresi data dan prediksi nilai berikutnya.'
+          },
+          {
+            id: 'L2Q4',
+            type: 'order',
+            typeLabel: 'Menyusun Urutan',
+            scenario: 'Sebuah robot penyortir paket menyusun kode rak berdasarkan pola kenaikan karakter & angka: [KODE-1A], [KODE-2B], [KODE-3C], [KODE-4D].',
+            question: 'Urutkan kode rak yang masih acak di bawah ini sesuai pola kenaikan dari terkecil hingga terbesar!',
+            steps: [
+              'KODE-1A',
+              'KODE-2B',
+              'KODE-3C',
+              'KODE-4D'
+            ],
+            explanation: 'Pola meningkat secara teratur baik pada digit angka (+1) maupun huruf alfabet (+1 huruf), sehingga urutannya adalah 1A → 2B → 3C → 4D.'
+          },
+          {
+            id: 'L2Q5',
+            type: 'logic',
+            typeLabel: 'Teka-Teki Logika',
+            scenario: 'Sebuah sandi ruang server diubah otomatis setiap hari dengan pola berikut:\n• Senin: A-10\n• Selasa: C-20\n• Rabu: E-30\n• Kamis: G-40',
+            question: 'Apa kode sandi ruang server pada hari JUMAT sesuai pola di atas?',
+            choices: ['H-50', 'I-50', 'I-45', 'J-50'],
+            answer: 'I-50',
+            explanation: 'Perhatikan dua pola terpisah: Huruf melompat 2 langkah (A → C → E → G → I), sedangkan angka bertambah +10 (10 → 20 → 30 → 40 → 50). Jadi jawabannya adalah I-50.'
+          }
+        ]
+      },
+      {
+        id: 3,
+        code: 'LEVEL 3',
+        title: 'ABSTRAKSI',
+        subtitle: 'Fokus Pada Informasi Inti',
+        badgeName: 'Lencana Master Abstraksi',
+        badgeIcon: 'fa-filter',
+        color: 'indigo',
+        description: 'Saring informasi penting yang relevan dan abaikan detail yang tidak dibutuhkan.',
+        questions: [
+          {
+            id: 'L3Q1',
+            type: 'mcq',
+            typeLabel: 'Pilihan Ganda',
+            scenario: 'Kamu diminta membuat aplikasi navigasi rute tercepat dari rumah ke sekolah menggunakan peta digital.',
+            question: 'Informasi manakah yang HARUS DIPERTAHANKAN (relevan) dalam proses abstraksi peta navigasi tersebut?',
+            options: [
+              'Warna cat pagar rumah warga di sepanjang jalan.',
+              'Jarak antar simpang jalan, arah lalu lintas (satu/dua arah), dan tingkat kemacetan.',
+              'Jumlah pohon mangga yang tumbuh di trotoar jalan.',
+              'Merk kendaraan yang sedang parkir di depan toko.'
+            ],
+            answer: 1,
+            explanation: 'Dalam abstraksi peta navigasi, detail visual seperti warna cat rumah atau jenis pohon diabaikan. Hanya data jarak, arah jalan, dan kemacetan yang dibutuhkan untuk menghitung rute tercepat.'
+          },
+          {
+            id: 'L3Q2',
+            type: 'tf',
+            typeLabel: 'Benar atau Salah',
+            scenario: 'Saat membuat sistem absensi digital siswa menggunakan kartu RFID, programmer hanya menyimpan NISN, Nama Siswa, Kelas, dan Waktu Tap Kartu, tanpa menyimpan hobi atau makanan favorit siswa.',
+            question: 'Keputusan programmer mengabaikan data hobi dan makanan favorit dalam database absensi merupakan penerapan prinsip Abstraksi.',
+            answer: true,
+            explanation: 'BENAR! Abstraksi menyaring atribut data agar sistem hanya menyimpan informasi yang relevan dengan tujuan aplikasi (pencatatan kehadiran).'
+          },
+          {
+            id: 'L3Q3',
+            type: 'match',
+            typeLabel: 'Mencocokkan Pasangan',
+            scenario: 'Setiap sistem informasi membutuhkan data inti (abstraksi) yang berbeda sesuai tujuannya.',
+            question: 'Cocokkan jenis sistem digital di sebelah kiri dengan data inti yang paling relevan di sebelah kanan!',
+            pairs: [
+              { left: 'Aplikasi Peminjaman Buku Perpustakaan', right: 'ID Anggota, Kode Buku, Tanggal Pinjam & Kembali' },
+              { left: 'Aplikasi Prakiraan Cuaca Harian', right: 'Suhu Udara, Kelembapan, Kecepatan Angin' },
+              { left: 'Sistem Kasir Kantin Digital', right: 'Nama Menu, Harga Satuan, Jumlah Beli' },
+              { left: 'Aplikasi E-Rapor Siswa', right: 'NISN, Mata Pelajaran, Nilai Akhir' }
+            ],
+            explanation: 'Setiap domain masalah memiliki fokus abstraksi masing-masing agar pengolahan data menjadi ringkas, cepat, dan tepat sasaran.'
+          },
+          {
+            id: 'L3Q4',
+            type: 'order',
+            typeLabel: 'Menyusun Urutan',
+            scenario: 'Seorang analis data ingin menyaring ribuan data transaksi kantin untuk mengetahui menu paling laris bulan ini.',
+            question: 'Susunlah langkah proses abstraksi data berikut secara logis!',
+            steps: [
+              'Mengidentifikasi tujuan analisis (mencari menu paling laris)',
+              'Menghapus kolom tidak relevan seperti warna seragam pembeli dan cuaca hari itu',
+              'Mempertahankan kolom penting: Nama Menu dan Jumlah Terjual',
+              'Menyajikan ringkasan 5 menu dengan total penjualan tertinggi'
+            ],
+            explanation: 'Proses abstraksi dimulai dari menetapkan tujuan, membuang atribut yang tidak relevan, menyisakan variabel inti, lalu menghasilkan ringkasan informasi.'
+          },
+          {
+            id: 'L3Q5',
+            type: 'logic',
+            typeLabel: 'Teka-Teki Logika',
+            scenario: 'Bacalah profil singkat berikut:\n"Raka adalah siswa kelas X-3 yang memakai sepatu hitam, suka minum es teh, memiliki tinggi 170 cm, dan memperoleh nilai Informatika 92."',
+            question: 'Jika guru Informatika hanya membutuhkan data untuk menentukan kelulusan KKM mata pelajaran Informatika (KKM = 75), data manakah yang diambil melalui proses abstraksi?',
+            choices: ['Sepatu hitam', 'Nilai Informatika 92', 'Tinggi 170 cm', 'Suka minum es teh'],
+            answer: 'Nilai Informatika 92',
+            explanation: 'Untuk menentukan ketuntasan belajar Informatika, hanya data nilai mata pelajaran tersebut (92) yang relevan. Warna sepatu, tinggi badan, dan minuman kesukaan diabaikan.'
+          }
+        ]
+      },
+      {
+        id: 4,
+        code: 'LEVEL 4',
+        title: 'ALGORITMA',
+        subtitle: 'Langkah Sistematis & Logis',
+        badgeName: 'Lencana Grandmaster Algoritma',
+        badgeIcon: 'fa-code-branch',
+        color: 'emerald',
+        description: 'Rancang urutan instruksi yang tepat, logis, dan terstruktur untuk menyelesaikan masalah.',
+        questions: [
+          {
+            id: 'L4Q1',
+            type: 'mcq',
+            typeLabel: 'Pilihan Ganda',
+            scenario: 'Dalam pemrograman atau pembuatan flowchart, terdapat struktur percabangan (kondisional) IF - ELSE.',
+            question: 'Manakah pernyataan yang paling tepat menggambarkan fungsi percabangan IF - ELSE dalam sebuah algoritma?',
+            options: [
+              'Mengulang instruksi yang sama secara terus-menerus tanpa henti.',
+              'Memilih jalur tindakan yang berbeda berdasarkan terpenuhi atau tidaknya suatu kondisi logika.',
+              'Menghapus seluruh variabel yang sudah disimpan di memori.',
+              'Mengubah tampilan huruf menjadi warna biru secara otomatis.'
+            ],
+            answer: 1,
+            explanation: 'Struktur IF - ELSE memungkinkan komputer mengambil keputusan: jika kondisi bernilai Benar (True) jalankan aksi A, jika Salah (False) jalankan aksi B.'
+          },
+          {
+            id: 'L4Q2',
+            type: 'tf',
+            typeLabel: 'Benar atau Salah',
+            scenario: 'Sebuah resep algoritma memasak mi instan tertulis: (1) Masukkan mi ke piring, (2) Rebus air hingga mendidih, (3) Tiriskan mi.',
+            question: 'Urutan langkah tersebut sudah merupakan algoritma yang benar dan dapat menghasilkan mi matang.',
+            answer: false,
+            explanation: 'SALAH! Dalam algoritma, urutan (sequence) sangat menentukan hasil. Jika mi dimasukkan ke piring sebelum direbus di air mendidih, mi tidak akan pernah matang.'
+          },
+          {
+            id: 'L4Q3',
+            type: 'match',
+            typeLabel: 'Mencocokkan Pasangan',
+            scenario: 'Flowchart (diagram alir) menggunakan simbol standar untuk merepresentasikan algoritma.',
+            question: 'Cocokkan simbol flowchart di sebelah kiri dengan fungsinya di sebelah kanan!',
+            pairs: [
+              { left: 'Terminator (Oval)', right: 'Menandai titik Mulai (Start) dan Selesai (End)' },
+              { left: 'Proses (Persegi Panjang)', right: 'Menunjukkan operasi perhitungan atau pengolahan data' },
+              { left: 'Keputusan (Belah Ketupat)', right: 'Menunjukkan percabangan kondisi Ya / Tidak' },
+              { left: 'Input/Output (Jajar Genjang)', right: 'Menunjukkan proses memasukkan data atau menampilkan hasil' }
+            ],
+            explanation: 'Memahami simbol standar flowchart membantu programmer merancang algoritma secara visual sebelum menuliskannya ke dalam bahasa pemrograman.'
+          },
+          {
+            id: 'L4Q4',
+            type: 'order',
+            typeLabel: 'Menyusun Urutan',
+            scenario: 'Rancanglah algoritma mesin ATM sederhana saat siswa ingin menarik uang tunai dari tabungan pelajar.',
+            question: 'Susunlah langkah-langkah algoritma penarikan tunai ATM dari awal hingga selesai!',
+            steps: [
+              'Masukkan kartu ATM dan pilih bahasa',
+              'Input nomor PIN dengan benar',
+              'Pilih menu Tarik Tunai dan tentukan nominal uang',
+              'Ambil uang tunai yang keluar lalu ambil kembali kartu ATM'
+            ],
+            explanation: 'Algoritma ATM mengikuti urutan autentikasi (kartu & PIN), pemilihan transaksi (nominal), hingga eksekusi output (uang & kartu keluar).'
+          },
+          {
+            id: 'L4Q5',
+            type: 'logic',
+            typeLabel: 'Teka-Teki Logika',
+            scenario: 'Perhatikan potongan pseudocode algoritma berikut:\n1. Set X = 10\n2. Set Y = 5\n3. Jika (X > Y) maka X = X + Y, selain itu X = X - Y\n4. Tampilkan nilai X',
+            question: 'Berapakah nilai akhir X yang ditampilkan oleh algoritma tersebut?',
+            choices: ['5', '10', '15', '50'],
+            answer: '15',
+            explanation: 'Pada langkah 3, kondisi (X > Y) yaitu (10 > 5) bernilai BENAR. Maka dijalankan perintah X = X + Y → X = 10 + 5 = 15.'
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       3. GAME STATE MANAGEMENT
+       ========================================================================== */
+    const RECAP_STORAGE_KEY = 'informatika_quest_recap_v1';
+
+    let state = {
+      playerName: '',
+      score: 0,
+      hearts: 5,
+      maxHearts: 5,
+      unlockedLevel: 1,
+      completedLevels: [], // [1, 2, ...]
+      currentLevelIdx: 0,  // 0..3
+      currentQIdx: 0,      // 0..4
+      correctCount: 0,
+      wrongCount: 0,
+      answeredQuestions: {}, // { 'L1Q1': true/false }
+      timerInterval: null,
+      timeLeft: 60,
+      questionLocked: false,
+      // Interactive state for current question
+      matchState: {
+        selectedLeft: null,
+        pairs: {}, // { leftIdx: rightIdx }
+        shuffledRight: []
+      },
+      orderState: []
+    };
+
+    /* ==========================================================================
+       4. NAVIGATION & VIEW CONTROLLER
+       ========================================================================== */
+    function switchView(viewId) {
+      ['viewHome', 'viewMap', 'viewGame', 'viewResult', 'viewTeacher'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+
+      const hud = document.getElementById('hudBar');
+      if (viewId === 'viewMap' || viewId === 'viewGame') {
+        hud.classList.remove('hidden');
+        hud.classList.add('flex');
+        updateHUD();
+      } else {
+        hud.classList.add('hidden');
+        hud.classList.remove('flex');
+      }
+
+      if (viewId !== 'viewGame') {
+        clearInterval(state.timerInterval);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHUD() {
+      document.getElementById('hudPlayerName').textContent = state.playerName || 'Siswa';
+      document.getElementById('hudScore').textContent = state.score;
+
+      const heartsContainer = document.getElementById('hudHearts');
+      heartsContainer.innerHTML = '';
+      for (let i = 0; i < state.maxHearts; i++) {
+        const icon = document.createElement('i');
+        icon.className = i < state.hearts
+          ? 'fa-solid fa-heart text-rose-500 transition-transform scale-100'
+          : 'fa-regular fa-heart text-slate-300';
+        heartsContainer.appendChild(icon);
+      }
+    }
+
+    function toggleHowToPlay() {
+      SoundFX.click();
+      const panel = document.getElementById('howToPlayPanel');
+      panel.classList.toggle('hidden');
+    }
+
+    function goHomeConfirm() {
+      SoundFX.click();
+      if (!state.playerName || document.getElementById('viewHome').classList.contains('hidden') === false) {
+        switchView('viewHome');
+        return;
+      }
+      showModal({
+        icon: 'fa-compass',
+        subtitle: 'Konfirmasi Navigasi',
+        title: 'Kembali ke Halaman Utama?',
+        body: 'Kemajuan permainan saat ini akan tersimpan sementara selama halaman tidak dimuat ulang. Ingin ke Halaman Utama?',
+        actions: [
+          { text: 'Batal', style: 'secondary', onClick: closeModal },
+          { text: 'Ya, ke Beranda', style: 'primary', onClick: () => { closeModal(); switchView('viewHome'); } }
+        ]
+      });
+    }
+
+    /* ==========================================================================
+       5. START ADVENTURE & ADVENTURE MAP RENDERING
+       ========================================================================== */
+    function startAdventure() {
+      const input = document.getElementById('playerNameInput');
+      const err = document.getElementById('nameErrorMsg');
+      const nameVal = input.value.trim();
+
+      if (!nameVal) {
+        SoundFX.wrong();
+        err.classList.remove('hidden');
+        input.classList.add('border-rose-500', 'animate-shake');
+        setTimeout(() => input.classList.remove('animate-shake'), 400);
+        input.focus();
+        return;
+      }
+
+      err.classList.add('hidden');
+      input.classList.remove('border-rose-500');
+      SoundFX.click();
+
+      // If starting fresh or changing player
+      if (state.playerName !== nameVal) {
+        resetStateData(nameVal);
+      }
+
+      renderAdventureMap();
+      switchView('viewMap');
+    }
+
+    function resetStateData(name) {
+      state.playerName = name;
+      state.score = 0;
+      state.hearts = 5;
+      state.unlockedLevel = 1;
+      state.completedLevels = [];
+      state.currentLevelIdx = 0;
+      state.currentQIdx = 0;
+      state.correctCount = 0;
+      state.wrongCount = 0;
+      state.answeredQuestions = {};
+    }
+
+    function renderAdventureMap() {
+      // Render Collected Badges
+      const badgesBox = document.getElementById('mapBadgesContainer');
+      badgesBox.innerHTML = '';
+      GAME_DATA.forEach(lvl => {
+        const earned = state.completedLevels.includes(lvl.id);
+        const badgeEl = document.createElement('div');
+        badgeEl.title = earned ? `${lvl.badgeName} (Diraih)` : `${lvl.badgeName} (Terkunci)`;
+        badgeEl.className = earned
+          ? 'w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-sm text-sm'
+          : 'w-9 h-9 rounded-xl bg-slate-200 text-slate-400 flex items-center justify-center text-sm';
+        badgeEl.innerHTML = `<i class="fa-solid ${lvl.badgeIcon}"></i>`;
+        badgesBox.appendChild(badgeEl);
+      });
+
+      // Render 4 Level Cards
+      const grid = document.getElementById('levelsGrid');
+      grid.innerHTML = '';
+
+      GAME_DATA.forEach((lvl, idx) => {
+        const isCompleted = state.completedLevels.includes(lvl.id);
+        const isUnlocked = lvl.id <= state.unlockedLevel;
+
+        let statusBadge = '';
+        let cardBorder = '';
+        let btnHtml = '';
+
+        if (isCompleted) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold"><i class="fa-solid fa-circle-check mr-1"></i>Selesai</span>`;
+          cardBorder = 'border-emerald-300 bg-white';
+          btnHtml = `<button onclick="enterLevel(${idx})" class="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200 transition">
+            <i class="fa-solid fa-eye mr-1"></i> Mainkan Ulang Level
+          </button>`;
+        } else if (isUnlocked) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-[11px] font-extrabold animate-pulse"><i class="fa-solid fa-play mr-1"></i>Terbuka</span>`;
+          cardBorder = 'border-blue-500 ring-4 ring-blue-500/15 bg-white';
+          btnHtml = `<button onclick="enterLevel(${idx})" class="btn-quest w-full py-3 px-4 rounded-xl text-white font-extrabold text-xs sm:text-sm">
+            MASUK LEVEL ${lvl.id} <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>`;
+        } else {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-600 text-[11px] font-bold"><i class="fa-solid fa-lock mr-1"></i>Terkunci</span>`;
+          cardBorder = 'border-slate-200 bg-slate-50/80 opacity-80';
+          btnHtml = `<button disabled class="w-full py-2.5 px-4 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs cursor-not-allowed">
+            Selesaikan Level ${lvl.id - 1}
+          </button>`;
+        }
+
+        const card = document.createElement('div');
+        card.className = `rounded-3xl p-5 border-2 shadow-md flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${cardBorder}`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold tracking-wider text-purple-700">${lvl.code}</span>
+              ${statusBadge}
+            </div>
+            <div class="w-14 h-14 rounded-2xl ${isUnlocked ? 'bg-gradient-to-br from-blue-600 to-purple-600 text-white' : 'bg-slate-200 text-slate-400'} flex items-center justify-center text-2xl shadow-md mb-4">
+              <i class="fa-solid ${lvl.badgeIcon}"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-900 leading-tight">${lvl.title}</h3>
+            <p class="text-xs font-bold text-indigo-600 mt-0.5">${lvl.subtitle}</p>
+            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">${lvl.description}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100">
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 mb-2.5">
+              <span><i class="fa-solid fa-list-check mr-1 text-blue-500"></i>5 Tantangan</span>
+              <span><i class="fa-solid fa-medal mr-1 text-amber-500"></i>+1 Lencana</span>
+            </div>
+            ${btnHtml}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Show Complete Banner if all 4 levels finished
+      const banner = document.getElementById('mapCompleteBanner');
+      if (state.completedLevels.length === GAME_DATA.length) {
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function returnToMap() {
+      SoundFX.click();
+      clearInterval(state.timerInterval);
+      renderAdventureMap();
+      switchView('viewMap');
+    }
+
+    /* ==========================================================================
+       6. GAMEPLAY ENGINE & 5 QUESTION TYPES RENDERER
+       ========================================================================== */
+    function enterLevel(levelIdx) {
+      SoundFX.click();
+      if (state.hearts <= 0) {
+        state.hearts = 3; // Give rescue hearts if replaying after depletion
+      }
+      state.currentLevelIdx = levelIdx;
+      state.currentQIdx = 0;
+      switchView('viewGame');
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      clearInterval(state.timerInterval);
+      state.questionLocked = false;
+
+      const level = GAME_DATA[state.currentLevelIdx];
+      const q = level.questions[state.currentQIdx];
+
+      // Update Header & Progress
+      document.getElementById('gameLevelTag').textContent = `${level.code} • ${level.title}`;
+      document.getElementById('gameQuestionCounter').textContent = `Tantangan ${state.currentQIdx + 1} dari ${level.questions.length}`;
+      document.getElementById('gameTypeBadge').textContent = q.typeLabel;
+      document.getElementById('levelProgressBar').style.width = `${((state.currentQIdx + 1) / level.questions.length) * 100}%`;
+
+      // Scenario & Question Text
+      const scenBox = document.getElementById('questionScenario');
+      if (q.scenario) {
+        scenBox.classList.remove('hidden');
+        scenBox.innerHTML = `<i class="fa-solid fa-terminal text-indigo-600 mr-1.5"></i><span class="whitespace-pre-line">${q.scenario}</span>`;
+      } else {
+        scenBox.classList.add('hidden');
+      }
+      document.getElementById('questionText').textContent = q.question;
+
+      // Reset Feedback & Submit Row
+      document.getElementById('feedbackBox').classList.add('hidden');
+      const submitRow = document.getElementById('submitActionRow');
+      submitRow.classList.add('hidden');
+
+      const area = document.getElementById('interactiveArea');
+      area.innerHTML = '';
+
+      // Render specific mechanic
+      if (q.type === 'mcq') {
+        renderMCQ(q, area);
+      } else if (q.type === 'tf') {
+        renderTF(q, area);
+      } else if (q.type === 'match') {
+        renderMatch(q, area);
+        submitRow.classList.remove('hidden');
+      } else if (q.type === 'order') {
+        renderOrder(q, area);
+        submitRow.classList.remove('hidden');
+      } else if (q.type === 'logic') {
+        renderLogic(q, area);
+      }
+
+      startTimer(60);
+    }
+
+    function startTimer(seconds) {
+      state.timeLeft = seconds;
+      const timerText = document.getElementById('timerText');
+      const timerBox = document.getElementById('timerBox');
+      timerText.textContent = `${state.timeLeft}s`;
+      timerBox.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 text-white font-mono-code font-bold text-sm';
+
+      state.timerInterval = setInterval(() => {
+        state.timeLeft--;
+        timerText.textContent = `${state.timeLeft}s`;
+
+        if (state.timeLeft <= 10) {
+          timerBox.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 text-white font-mono-code font-bold text-sm animate-pulse';
+        }
+
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          if (!state.questionLocked) {
+            evaluateAnswer(false, true);
+          }
+        }
+      }, 1000);
+    }
+
+    /* --- TYPE 1: PILIHAN GANDA (MCQ) --- */
+    function renderMCQ(q, container) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const list = document.createElement('div');
+      list.className = 'space-y-3';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'mcq-opt w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 bg-white transition flex items-center gap-3.5 group cursor-pointer';
+        btn.innerHTML = `
+          <span class="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-blue-600 group-hover:text-white font-extrabold text-sm text-slate-700 flex items-center justify-center shrink-0 transition">
+            ${letters[idx]}
+          </span>
+          <span class="font-semibold text-sm sm:text-base text-slate-800">${opt}</span>
+        `;
+        btn.onclick = () => {
+          if (state.questionLocked) return;
+          const isCorrect = idx === q.answer;
+          highlightMCQ(list, idx, q.answer);
+          evaluateAnswer(isCorrect);
+        };
+        list.appendChild(btn);
+      });
+
+      container.appendChild(list);
+    }
+
+    function highlightMCQ(list, selectedIdx, correctIdx) {
+      const buttons = list.querySelectorAll('.mcq-opt');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        b.classList.remove('hover:border-blue-500', 'hover:bg-blue-50/50');
+        if (i === correctIdx) {
+          b.classList.add('border-emerald-500', 'bg-emerald-50');
+        } else if (i === selectedIdx && selectedIdx !== correctIdx) {
+          b.classList.add('border-rose-500', 'bg-rose-50');
+        } else {
+          b.classList.add('opacity-60');
+        }
+      });
+    }
+
+    /* --- TYPE 2: BENAR ATAU SALAH (TRUE/FALSE) --- */
+    function renderTF(q, container) {
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-4';
+
+      const choices = [
+        { val: true, label: 'BENAR', icon: 'fa-circle-check', color: 'emerald' },
+        { val: false, label: 'SALAH', icon: 'fa-circle-xmark', color: 'rose' }
+      ];
+
+      choices.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = `tf-opt p-6 rounded-2xl border-2 border-slate-200 bg-white hover:border-${item.color}-500 hover:bg-${item.color}-50/50 transition flex flex-col items-center justify-center gap-2 cursor-pointer`;
+        btn.innerHTML = `
+          <i class="fa-solid ${item.icon} text-3xl text-${item.color}-600"></i>
+          <span class="font-extrabold text-lg text-slate-800">${item.label}</span>
+        `;
+        btn.onclick = () => {
+          if (state.questionLocked) return;
+          const isCorrect = item.val === q.answer;
+          grid.querySelectorAll('.tf-opt').forEach(b => b.disabled = true);
+          btn.classList.add(isCorrect ? 'border-emerald-500' : 'border-rose-500', isCorrect ? 'bg-emerald-50' : 'bg-rose-50');
+          evaluateAnswer(isCorrect);
+        };
+        grid.appendChild(btn);
+      });
+
+      container.appendChild(grid);
+    }
+
+    /* --- TYPE 3: MENCOCOKKAN PASANGAN (MATCHING PAIRS) --- */
+    function renderMatch(q, container) {
+      // Shuffle right side indices
+      const indices = q.pairs.map((_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+
+      state.matchState = {
+        selectedLeft: null,
+        pairs: {}, // leftIdx -> originalRightIdx
+        shuffledRight: indices
+      };
+
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = `
+        <p class="text-xs font-bold text-indigo-700 mb-3 bg-indigo-50 px-3 py-2 rounded-xl inline-block">
+          <i class="fa-solid fa-hand-pointer mr-1"></i>Klik item di kolom <strong>Kiri</strong>, lalu klik pasangannya di kolom <strong>Kanan</strong>.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="matchColumns">
+          <div class="space-y-2.5" id="matchLeftCol"></div>
+          <div class="space-y-2.5" id="matchRightCol"></div>
+        </div>
+      `;
+      container.appendChild(wrapper);
+      drawMatchColumns(q);
+    }
+
+    function drawMatchColumns(q) {
+      const leftCol = document.getElementById('matchLeftCol');
+      const rightCol = document.getElementById('matchRightCol');
+      if (!leftCol || !rightCol) return;
+
+      leftCol.innerHTML = '';
+      rightCol.innerHTML = '';
+
+      const pairColors = [
+        'bg-blue-100 border-blue-500 text-blue-900',
+        'bg-purple-100 border-purple-500 text-purple-900',
+        'bg-amber-100 border-amber-500 text-amber-900',
+        'bg-emerald-100 border-emerald-500 text-emerald-900'
+      ];
+
+      q.pairs.forEach((p, lIdx) => {
+        const isSelected = state.matchState.selectedLeft === lIdx;
+        const pairedRight = state.matchState.pairs[lIdx];
+        const isPaired = pairedRight !== undefined;
+
+        const btn = document.createElement('button');
+        let cls = 'w-full text-left p-3.5 rounded-xl border-2 font-bold text-xs sm:text-sm transition flex items-center justify-between gap-2 ';
+        if (isSelected) {
+          cls += 'border-indigo-600 bg-indigo-600 text-white shadow-md scale-[1.01]';
+        } else if (isPaired) {
+          cls += pairColors[lIdx % pairColors.length];
+        } else {
+          cls += 'border-slate-200 bg-white hover:border-indigo-400 text-slate-800';
+        }
+        btn.className = cls;
+        btn.innerHTML = `
+          <span>${p.left}</span>
+          <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${isSelected ? 'bg-white text-indigo-700' : 'bg-slate-200/70 text-slate-700'}">
+            ${isPaired ? 'Pasangan #' + (lIdx + 1) : (lIdx + 1)}
+          </span>
+        `;
+        btn.onclick = () => {
+          if (state.questionLocked) return;
+          SoundFX.click();
+          state.matchState.selectedLeft = lIdx;
+          drawMatchColumns(q);
+        };
+        leftCol.appendChild(btn);
+      });
+
+      state.matchState.shuffledRight.forEach((origRIdx) => {
+        // Check which leftIdx is paired with origRIdx
+        let pairedLeftIdx = null;
+        Object.keys(state.matchState.pairs).forEach(k => {
+          if (state.matchState.pairs[k] === origRIdx) pairedLeftIdx = parseInt(k, 10);
+        });
+
+        const btn = document.createElement('button');
+        let cls = 'w-full text-left p-3.5 rounded-xl border-2 font-semibold text-xs sm:text-sm transition flex items-center justify-between gap-2 ';
+        if (pairedLeftIdx !== null) {
+          cls += pairColors[pairedLeftIdx % pairColors.length];
+        } else {
+          cls += 'border-slate-200 bg-white hover:border-purple-400 text-slate-700';
+        }
+        btn.className = cls;
+        btn.innerHTML = `
+          <span>${q.pairs[origRIdx].right}</span>
+          ${pairedLeftIdx !== null ? `<span class="px-2 py-0.5 rounded-md bg-white/80 text-[11px] font-extrabold shrink-0">#${pairedLeftIdx + 1}</span>` : ''}
+        `;
+        btn.onclick = () => {
+          if (state.questionLocked) return;
+          if (state.matchState.selectedLeft === null) {
+            // Auto select first unpaired left item for smoother UX
+            const firstUnpaired = q.pairs.findIndex((_, idx) => state.matchState.pairs[idx] === undefined);
+            if (firstUnpaired !== -1) state.matchState.selectedLeft = firstUnpaired;
+            else return;
+          }
+          SoundFX.click();
+          // Remove any previous mapping to this right item
+          Object.keys(state.matchState.pairs).forEach(k => {
+            if (state.matchState.pairs[k] === origRIdx) delete state.matchState.pairs[k];
+          });
+          state.matchState.pairs[state.matchState.selectedLeft] = origRIdx;
+          state.matchState.selectedLeft = null;
+          drawMatchColumns(q);
+        };
+        rightCol.appendChild(btn);
+      });
+    }
+
+    /* --- TYPE 4: MENYUSUN URUTAN LANGKAH (SEQUENCING) --- */
+    function renderOrder(q, container) {
+      // Create shuffled copy ensuring it's not already in exact order
+      let arr = q.steps.map((text, origIdx) => ({ text, origIdx }));
+      do {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+      } while (arr.every((item, idx) => item.origIdx === idx));
+
+      state.orderState = arr;
+
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = `
+        <p class="text-xs font-bold text-purple-700 mb-3 bg-purple-50 px-3 py-2 rounded-xl inline-block">
+          <i class="fa-solid fa-arrows-up-down mr-1"></i>Gunakan tombol panah <strong>Naik / Turun</strong> untuk menyusun urutan langkah yang benar dari atas ke bawah.
+        </p>
+        <div id="orderList" class="space-y-2.5"></div>
+      `;
+      container.appendChild(wrapper);
+      drawOrderList();
+    }
+
+    function drawOrderList() {
+      const list = document.getElementById('orderList');
+      if (!list) return;
+      list.innerHTML = '';
+
+      state.orderState.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'p-3.5 rounded-2xl bg-white border-2 border-slate-200 flex items-center justify-between gap-3 shadow-sm';
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+              ${idx + 1}
+            </span>
+            <span class="font-semibold text-xs sm:text-sm text-slate-800">${item.text}</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="moveOrderItem(${idx}, -1)" ${idx === 0 || state.questionLocked ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-indigo-100 disabled:opacity-30 text-slate-700 flex items-center justify-center transition" title="Geser ke Atas">
+              <i class="fa-solid fa-chevron-up text-xs"></i>
+            </button>
+            <button onclick="moveOrderItem(${idx}, 1)" ${idx === state.orderState.length - 1 || state.questionLocked ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-indigo-100 disabled:opacity-30 text-slate-700 flex items-center justify-center transition" title="Geser ke Bawah">
+              <i class="fa-solid fa-chevron-down text-xs"></i>
+            </button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function moveOrderItem(index, direction) {
+      if (state.questionLocked) return;
+      const target = index + direction;
+      if (target < 0 || target >= state.orderState.length) return;
+      SoundFX.click();
+      const temp = state.orderState[index];
+      state.orderState[index] = state.orderState[target];
+      state.orderState[target] = temp;
+      drawOrderList();
+    }
+
+    /* --- TYPE 5: TEKA-TEKI LOGIKA (LOGIC PUZZLE) --- */
+    function renderLogic(q, container) {
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3.5';
+
+      q.choices.forEach(choice => {
+        const btn = document.createElement('button');
+        btn.className = 'logic-opt p-4 rounded-2xl border-2 border-indigo-200 bg-gradient-to-r from-white to-indigo-50/40 hover:border-purple-600 hover:shadow-md transition flex items-center justify-between gap-3 cursor-pointer';
+        btn.innerHTML = `
+          <span class="font-mono-code font-bold text-sm sm:text-base text-slate-900">${choice}</span>
+          <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-puzzle-piece"></i>
+          </span>
+        `;
+        btn.onclick = () => {
+          if (state.questionLocked) return;
+          const isCorrect = choice === q.answer;
+          grid.querySelectorAll('.logic-opt').forEach(b => b.disabled = true);
+          btn.classList.add(isCorrect ? 'border-emerald-500' : 'border-rose-500', isCorrect ? 'bg-emerald-50' : 'bg-rose-50');
+          evaluateAnswer(isCorrect);
+        };
+        grid.appendChild(btn);
+      });
+
+      container.appendChild(grid);
+    }
+
+    /* --- SUBMIT COMPLEX ANSWERS (MATCH & ORDER) --- */
+    function submitComplexAnswer() {
+      if (state.questionLocked) return;
+      const level = GAME_DATA[state.currentLevelIdx];
+      const q = level.questions[state.currentQIdx];
+
+      if (q.type === 'match') {
+        const pairedCount = Object.keys(state.matchState.pairs).length;
+        if (pairedCount < q.pairs.length) {
+          SoundFX.wrong();
+          showModal({
+            icon: 'fa-link-slash',
+            subtitle: 'Belum Lengkap',
+            title: 'Pasangkan Semua Item!',
+            body: `Kamu baru mencocokkan ${pairedCount} dari ${q.pairs.length} pasangan. Silakan lengkapi semua pasangan terlebih dahulu.`,
+            actions: [{ text: 'Mengerti', style: 'primary', onClick: closeModal }]
+          });
+          return;
+        }
+        // Check if every leftIdx maps to the same rightIdx
+        const isAllCorrect = q.pairs.every((_, idx) => state.matchState.pairs[idx] === idx);
+        evaluateAnswer(isAllCorrect);
+      } else if (q.type === 'order') {
+        const isOrderCorrect = state.orderState.every((item, idx) => item.origIdx === idx);
+        evaluateAnswer(isOrderCorrect);
+      }
+    }
+
+    /* ==========================================================================
+       7. ANSWER EVALUATION, SCORING, FEEDBACK & LEVEL PROGRESSION
+       ========================================================================== */
+    function evaluateAnswer(isCorrect, isTimeout = false) {
+      state.questionLocked = true;
+      clearInterval(state.timerInterval);
+      document.getElementById('submitActionRow').classList.add('hidden');
+
+      const level = GAME_DATA[state.currentLevelIdx];
+      const q = level.questions[state.currentQIdx];
+
+      // Record stats only once per question ID so replaying doesn't inflate beyond 20
+      const alreadyAnswered = state.answeredQuestions[q.id] !== undefined;
+      if (!alreadyAnswered) {
+        state.answeredQuestions[q.id] = isCorrect;
+        if (isCorrect) state.correctCount++;
+        else state.wrongCount++;
+      }
+
+      const fbBox = document.getElementById('feedbackBox');
+      const fbIcon = document.getElementById('feedbackIcon');
+      const fbTitle = document.getElementById('feedbackTitle');
+      const fbPoints = document.getElementById('feedbackPoints');
+      const fbExp = document.getElementById('feedbackExplanation');
+
+      fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+
+      if (isCorrect) {
+        SoundFX.correct();
+        const speedBonus = Math.max(5, Math.floor(state.timeLeft / 3));
+        const earned = 50 + speedBonus;
+        state.score += earned;
+
+        fbBox.classList.add('bg-emerald-50', 'border-emerald-300');
+        fbIcon.className = 'w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-xl shrink-0';
+        fbIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+        fbTitle.className = 'font-extrabold text-lg text-emerald-900';
+        fbTitle.textContent = 'Luar Biasa! Jawaban Kamu Tepat!';
+        fbPoints.className = 'text-xs font-extrabold uppercase tracking-wide mt-0.5 text-emerald-700';
+        fbPoints.textContent = `+50 Poin Dasar + ${speedBonus} Bonus Waktu = +${earned} Poin`;
+      } else {
+        SoundFX.wrong();
+        state.hearts = Math.max(0, state.hearts - 1);
+
+        fbBox.classList.add('bg-rose-50', 'border-rose-300');
+        fbIcon.className = 'w-11 h-11 rounded-2xl bg-rose-600 text-white flex items-center justify-center text-xl shrink-0';
+        fbIcon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+        fbTitle.className = 'font-extrabold text-lg text-rose-900';
+        fbTitle.textContent = isTimeout ? 'Waktu Habis!' : 'Kurang Tepat, Tetap Semangat!';
+        fbPoints.className = 'text-xs font-extrabold uppercase tracking-wide mt-0.5 text-rose-700';
+        fbPoints.textContent = '-1 Nyawa • Pelajari pembahasannya di bawah ini';
+      }
+
+      fbExp.textContent = q.explanation;
+      updateHUD();
+
+      // Update Next button label if last question in level
+      const nextBtn = document.getElementById('btnNextQuestion');
+      if (state.currentQIdx === level.questions.length - 1) {
+        nextBtn.innerHTML = `<span>Selesaikan Level</span> <i class="fa-solid fa-flag-checkered"></i>`;
+      } else {
+        nextBtn.innerHTML = `<span>Soal Berikutnya</span> <i class="fa-solid fa-arrow-right"></i>`;
+      }
+    }
+
+    function nextQuestion() {
+      SoundFX.click();
+
+      // Check if player ran out of hearts
+      if (state.hearts <= 0) {
+        showModal({
+          icon: 'fa-heart-crack',
+          subtitle: 'Kesempatan Habis',
+          title: 'Nyawa Kamu Telah Habis!',
+          body: 'Jangan menyerah! Petualang komputasional sejati selalu belajar dari kesalahan. Kamu bisa memulihkan nyawa dan mengulang level ini.',
+          actions: [
+            {
+              text: 'Pulihkan Nyawa & Ulangi Level',
+              style: 'primary',
+              onClick: () => {
+                closeModal();
+                state.hearts = 3;
+                state.currentQIdx = 0;
+                updateHUD();
+                loadQuestion();
+              }
+            }
+          ]
+        });
+        return;
+      }
+
+      const level = GAME_DATA[state.currentLevelIdx];
+      if (state.currentQIdx + 1 < level.questions.length) {
+        state.currentQIdx++;
+        loadQuestion();
+      } else {
+        completeCurrentLevel();
+      }
+    }
+
+    function completeCurrentLevel() {
+      const level = GAME_DATA[state.currentLevelIdx];
+      const firstTimeComplete = !state.completedLevels.includes(level.id);
+
+      if (firstTimeComplete) {
+        state.completedLevels.push(level.id);
+        state.score += 100; // Level completion bonus
+      }
+      if (level.id < GAME_DATA.length) {
+        state.unlockedLevel = Math.max(state.unlockedLevel, level.id + 1);
+      }
+      updateHUD();
+      SoundFX.badge();
+
+      const isAllFinished = state.completedLevels.length === GAME_DATA.length;
+
+      showModal({
+        icon: level.badgeIcon,
+        subtitle: `${level.code} SELESAI! (+100 Bonus Level)`,
+        title: `Meraih ${level.badgeName}!`,
+        body: isAllFinished
+          ? 'Hebat! Seluruh 4 pilar Berpikir Komputasional telah kamu kuasai. Mari lihat laporan hasil akhir petualanganmu!'
+          : `Selamat ${state.playerName}! Kamu telah menaklukkan tantangan ${level.title} dan membuka akses menuju Level ${level.id + 1}.`,
+        actions: isAllFinished
+          ? [
+              {
+                text: 'Lihat Hasil Akhir',
+                style: 'primary',
+                onClick: () => {
+                  closeModal();
+                  showFinalResults();
+                }
+              }
+            ]
+          : [
+              {
+                text: 'Kembali ke Peta',
+                style: 'secondary',
+                onClick: () => {
+                  closeModal();
+                  returnToMap();
+                }
+              },
+              {
+                text: `Lanjut Level ${level.id + 1}`,
+                style: 'primary',
+                onClick: () => {
+                  closeModal();
+                  enterLevel(state.currentLevelIdx + 1);
+                }
+              }
+            ]
+      });
+    }
+
+    /* ==========================================================================
+       8. FINAL RESULTS PAGE & LOCALSTORAGE RECAP SAVING
+       ========================================================================== */
+    function showFinalResults() {
+      SoundFX.victory();
+      const totalQuestions = 20;
+      const correct = state.correctCount;
+      const wrong = totalQuestions - correct;
+      const pct = Math.round((correct / totalQuestions) * 100);
+
+      let rank = '';
+      let motivation = '';
+
+      if (pct >= 85) {
+        rank = 'Grandmaster Komputasional';
+        motivation = 'Luar biasa! Pola pikirmu sangat terstruktur, analitis, dan sistematis layaknya seorang ilmuwan komputer masa depan. Pertahankan prestasimu!';
+      } else if (pct >= 70) {
+        rank = 'Arsitek Digital';
+        motivation = 'Kerja bagus! Kamu sudah menguasai konsep inti Dekomposisi, Pengenalan Pola, Abstraksi, dan Algoritma dengan sangat baik. Sedikit latihan lagi menuju sempurna!';
+      } else if (pct >= 50) {
+        rank = 'Penjelajah Logika';
+        motivation = 'Langkah awal yang baik! Kamu sudah memahami dasar-dasar berpikir komputasional. Coba ulangi tantangan yang masih keliru untuk mempertajam analisismu.';
+      } else {
+        rank = 'Kadet Informatika';
+        motivation = 'Teruslah berlatih! Setiap ahli teknologi memulai dari langkah pertama. Baca kembali pembahasan di setiap soal dan coba taklukkan petualangan ini sekali lagi!';
+      }
+
+      document.getElementById('resPlayerName').textContent = state.playerName;
+      document.getElementById('resRankTitle').innerHTML = `<i class="fa-solid fa-crown text-amber-300"></i><span>${rank}</span>`;
+      document.getElementById('resTotalScore').textContent = state.score;
+      document.getElementById('resCorrectCount').textContent = `${correct} / ${totalQuestions}`;
+      document.getElementById('resWrongCount').textContent = wrong;
+      document.getElementById('resPercentage').textContent = `${pct}%`;
+      document.getElementById('resMotivation').textContent = motivation;
+
+      // Render Badges
+      const badgesList = document.getElementById('resBadgesList');
+      badgesList.innerHTML = '';
+      GAME_DATA.forEach(lvl => {
+        const earned = state.completedLevels.includes(lvl.id);
+        const pill = document.createElement('div');
+        pill.className = earned
+          ? 'px-4 py-2 rounded-xl bg-gradient-to-r from-amber-100 to-yellow-100 border border-amber-300 text-amber-900 font-bold text-xs flex items-center gap-2 shadow-sm'
+          : 'px-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-400 font-bold text-xs flex items-center gap-2';
+        pill.innerHTML = `<i class="fa-solid ${lvl.badgeIcon}"></i><span>${lvl.badgeName}</span>`;
+        badgesList.appendChild(pill);
+      });
+
+      // Save result to localStorage for Teacher Recap
+      saveSessionRecap({
+        name: state.playerName,
+        score: state.score,
+        correct,
+        wrong,
+        percentage: pct,
+        rank,
+        timestamp: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+      });
+
+      switchView('viewResult');
+    }
+
+    function playAgainSamePlayer() {
+      SoundFX.click();
+      const currentName = state.playerName;
+      resetStateData(currentName);
+      renderAdventureMap();
+      switchView('viewMap');
+    }
+
+    function resetFullGame() {
+      SoundFX.click();
+      document.getElementById('playerNameInput').value = '';
+      resetStateData('');
+      switchView('viewHome');
+    }
+
+    /* ==========================================================================
+       9. TEACHER DASHBOARD (RUANG GURU): KEYS, RUBRIC & RECAP
+       ========================================================================== */
+    let previousViewBeforeTeacher = 'viewHome';
+
+    function openTeacherPortal() {
+      SoundFX.click();
+      ['viewHome', 'viewMap', 'viewGame', 'viewResult'].forEach(id => {
+        if (!document.getElementById(id).classList.contains('hidden')) {
+          previousViewBeforeTeacher = id;
+        }
+      });
+      renderTeacherAnswerKeys();
+      renderRecapTable();
+      switchView('viewTeacher');
+    }
+
+    function closeTeacherPortal() {
+      SoundFX.click();
+      switchView(previousViewBeforeTeacher);
+    }
+
+    function switchTeacherTab(tabKey) {
+      SoundFX.click();
+      document.querySelectorAll('.teacher-tab').forEach(btn => {
+        btn.className = 'teacher-tab px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+      document.getElementById(`tabBtn-${tabKey}`).className =
+        'teacher-tab px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-blue-600 text-white transition';
+
+      document.querySelectorAll('.teacher-panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById(`teacherTab-${tabKey}`).classList.remove('hidden');
+
+      if (tabKey === 'recap') renderRecapTable();
+    }
+
+    function renderTeacherAnswerKeys() {
+      const container = document.getElementById('teacherAnswerKeysList');
+      container.innerHTML = '';
+
+      GAME_DATA.forEach(lvl => {
+        const block = document.createElement('div');
+        block.className = 'rounded-2xl border border-slate-200 bg-white overflow-hidden';
+
+        let itemsHtml = '';
+        lvl.questions.forEach((q, idx) => {
+          let answerStr = '';
+          if (q.type === 'mcq') answerStr = q.options[q.answer];
+          else if (q.type === 'tf') answerStr = q.answer ? 'BENAR' : 'SALAH';
+          else if (q.type === 'match') answerStr = q.pairs.map(p => `${p.left} ↔ ${p.right}`).join(' | ');
+          else if (q.type === 'order') answerStr = q.steps.map((s, i) => `${i + 1}. ${s}`).join(' → ');
+          else if (q.type === 'logic') answerStr = q.answer;
+
+          itemsHtml += `
+            <div class="p-4 border-t border-slate-100 text-sm">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-extrabold text-indigo-700">Soal ${idx + 1} (${q.typeLabel})</span>
+              </div>
+              <p class="font-semibold text-slate-800">${q.question}</p>
+              <div class="mt-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs">
+                <strong>Kunci Jawaban:</strong> ${answerStr}
+              </div>
+              <p class="mt-1.5 text-xs text-slate-600"><strong>Pembahasan:</strong> ${q.explanation}</p>
+            </div>
+          `;
+        });
+
+        block.innerHTML = `
+          <div class="px-4 py-3 bg-gradient-to-r from-blue-600 to-purple-700 text-white font-extrabold text-sm">
+            ${lvl.code}: ${lvl.title} — ${lvl.subtitle}
+          </div>
+          ${itemsHtml}
+        `;
+        container.appendChild(block);
+      });
+    }
+
+    function saveSessionRecap(record) {
+      try {
+        const existing = JSON.parse(localStorage.getItem(RECAP_STORAGE_KEY) || '[]');
+        existing.unshift(record);
+        localStorage.setItem(RECAP_STORAGE_KEY, JSON.stringify(existing.slice(0, 100)));
+      } catch (e) {
+        // Fallback if localStorage restricted
+      }
+    }
+
+    function renderRecapTable() {
+      const tbody = document.getElementById('recapTableBody');
+      let records = [];
+      try {
+        records = JSON.parse(localStorage.getItem(RECAP_STORAGE_KEY) || '[]');
+      } catch (e) {
+        records = [];
+      }
+
+      if (records.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="p-6 text-center text-slate-500 text-sm">
+              Belum ada data siswa yang menyelesaikan permainan di perangkat ini.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = records.map((r, i) => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3 font-bold text-slate-500">${i + 1}</td>
+          <td class="p-3 font-extrabold text-slate-900">${escapeHTML(r.name)}</td>
+          <td class="p-3 font-extrabold text-blue-700">${r.score}</td>
+          <td class="p-3 text-xs font-bold">
+            <span class="text-emerald-600">${r.correct} Benar</span> / <span class="text-rose-600">${r.wrong} Salah</span>
+          </td>
+          <td class="p-3 font-extrabold text-purple-700">${r.percentage}%</td>
+          <td class="p-3 text-xs font-bold text-slate-700">${escapeHTML(r.rank)}</td>
+          <td class="p-3 text-xs text-slate-500">${escapeHTML(r.timestamp)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function confirmClearRecap() {
+      SoundFX.click();
+      showModal({
+        icon: 'fa-trash-can',
+        subtitle: 'Konfirmasi Hapus Data',
+        title: 'Hapus Semua Rekap Nilai?',
+        body: 'Seluruh riwayat skor siswa yang tersimpan di browser ini akan dihapus permanen.',
+        actions: [
+          { text: 'Batal', style: 'secondary', onClick: closeModal },
+          {
+            text: 'Ya, Hapus Semua',
+            style: 'primary',
+            onClick: () => {
+              localStorage.removeItem(RECAP_STORAGE_KEY);
+              renderRecapTable();
+              closeModal();
+            }
+          }
+        ]
+      });
+    }
+
+    function exportRecapCSV() {
+      SoundFX.click();
+      let records = [];
+      try {
+        records = JSON.parse(localStorage.getItem(RECAP_STORAGE_KEY) || '[]');
+      } catch (e) {}
+
+      if (records.length === 0) {
+        showModal({
+          icon: 'fa-circle-info',
+          subtitle: 'Data Kosong',
+          title: 'Belum Ada Data Rekap',
+          body: 'Belum ada hasil permainan siswa untuk diunduh sebagai file CSV.',
+          actions: [{ text: 'Tutup', style: 'primary', onClick: closeModal }]
+        });
+        return;
+      }
+
+      const headers = ['No,Nama Siswa,Total Skor,Benar,Salah,Persentase (%),Gelar,Waktu'];
+      const rows = records.map((r, i) =>
+        `${i + 1},"${r.name.replace(/"/g, '""')}",${r.score},${r.correct},${r.wrong},${r.percentage},"${r.rank}","${r.timestamp}"`
+      );
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers, ...rows].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', 'rekap_informatika_quest.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    /* ==========================================================================
+       10. CUSTOM MODAL & UTILITY HELPERS
+       ========================================================================== */
+    function showModal({ icon, subtitle, title, body, actions }) {
+      const modal = document.getElementById('customModal');
+      document.getElementById('modalIconWrap').innerHTML = `<i class="fa-solid ${icon}"></i>`;
+      document.getElementById('modalSubtitle').textContent = subtitle;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+
+      const actionsBox = document.getElementById('modalActions');
+      actionsBox.innerHTML = '';
+      actions.forEach(act => {
+        const btn = document.createElement('button');
+        btn.className = act.style === 'primary'
+          ? 'btn-quest px-5 py-3 rounded-xl text-white font-bold text-sm'
+          : 'btn-secondary px-5 py-3 rounded-xl text-slate-700 font-bold text-sm';
+        btn.textContent = act.text;
+        btn.onclick = act.onClick;
+        actionsBox.appendChild(btn);
+      });
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.add('hidden');
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
